@@ -15,3 +15,11 @@ Membangun infrastruktur digital yang efisien untuk memantau "Emas Hijau" Nusanta
 - **Kinetic Motion**: [Framer Motion](https://motion.dev/) - Memberikan pengalaman visual yang dinamis dan taktis.
 - **Fluid Interface**: [Lenis/React](https://lenis.darkroom.engineering/) - Navigasi scroll yang mulus.
 - **Visual Assets**: [Lucide-React](https://lucide.dev/guide/packages/lucide-react) - Ikonografi minimalis.
+
+## 📦 Data Source
+
+Data rea-time yang digunakan untuk
+
+- [Sawit Indonesia](https://www.sawitindonesia.com/)
+- [SawitInfo](https://www.sawitinfo.com/)
+- [Petahutan - Forest Watch Indonesia](https://petahutan.fwi.or.id/)

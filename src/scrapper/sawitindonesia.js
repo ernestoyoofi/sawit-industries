@@ -8,9 +8,13 @@ const urlToFetching = "https://sawitindonesia.com/rubrik/artikel/";
 export async function Scrapping_Data_Article({ show = 50 } = {}) {
   const response = await Fetching(urlToFetching);
 
+  console.log("[Debug Trace / sawitindonesia.js]", response);
+
   if (!response.isHTML || response.status > 205) {
     return {
       unknowing: true,
+      length: 0,
+      data: [],
     };
   }
 
@@ -39,6 +43,8 @@ export async function Scrapping_Data_Article({ show = 50 } = {}) {
     (item) => item.title !== "" && item.url !== "",
   );
   const convertToInt = !isNaN(parseInt(show)) ? parseInt(show) : show;
+
+  console.log("[Debug Trace / sawitindonesia.js]", listFilter);
 
   return {
     total: listFilter.length,

@@ -43,7 +43,10 @@ export default function WaitingProject() {
               Keep in mind, this is <b>not a serious project</b>. It is simply
               creating <b>a UI/UX design about palm oil (sawit)</b> and
               providing <b>information about what palm oil</b> is and{" "}
-              <b>related news from the infosawit.com and sawitindonesia.com websites</b>
+              <b>
+                related news from the infosawit.com and sawitindonesia.com
+                websites
+              </b>
               .
             </p>
             <p className="text-neutral-700 mt-2">

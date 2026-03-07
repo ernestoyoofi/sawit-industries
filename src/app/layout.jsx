@@ -151,7 +151,11 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script defer src="https://cloud.umami.is/script.js" data-website-id="e6188662-676c-49e9-98c2-a30c44def170"></script>
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="e6188662-676c-49e9-98c2-a30c44def170"
+        ></script>
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ export default async function Fetching(url, options = {}) {
     const response = await axios.request({
       ...options,
       url: url,
-      // timeout: 8000,
+      timeout: 9000,
     });
     return {
       status: response.status,

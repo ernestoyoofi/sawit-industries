@@ -4,35 +4,51 @@ import { useState, useEffect } from "react";
 import SawitIcon from "@/icon/sawit-icon";
 import ContureIcon from "@/icon/conture";
 
-function SawitCoreQuoted() {
-  const sawitQuoted = [
-    "LONG LIVE JOKOWIII!!!",
-    "Securing the Green Gold: National energy sovereignty starts from the estate.",
-    "Sector-A1 Operational Disclosure: Downstream synthesis in optimal progress.",
-    "The largest industrial backbone of the archipelago-redefined by technology.",
-    "Precision Agriculture: Where biological assets meet industrial-grade engineering.",
-    "Hilirisasi Tanpa Batas: Synchronizing nature with future-proof infrastructure.",
-    "System Status: Operational. Monitoring the pulse of Indonesia's golden crop.",
-    "Not just a plantation, but a high-performance resource extraction ecosystem.",
-    "The future of Indonesian agriculture is here.",
-  ];
-  return String(sawitQuoted[Math.floor(Math.random() * sawitQuoted.length)]);
-}
-
 export default function LoadingContent() {
+  const SawitCoreQuoted = () => {
+    const sawitQuoted = [
+      "LONG LIVE JOKOWIII!!!",
+      "Securing the Green Gold: National energy sovereignty starts from the estate.",
+      "Sector-A1 Operational Disclosure: Downstream synthesis in optimal progress.",
+      "The largest industrial backbone of the archipelago-redefined by technology.",
+      "Precision Agriculture: Where biological assets meet industrial-grade engineering.",
+      "Hilirisasi Tanpa Batas: Synchronizing nature with future-proof infrastructure.",
+      "System Status: Operational. Monitoring the pulse of Indonesia's golden crop.",
+      "Not just a plantation, but a high-performance resource extraction ecosystem.",
+      "The future of Indonesian agriculture is here.",
+    ];
+    return String(sawitQuoted[Math.floor(Math.random() * sawitQuoted.length)]);
+  };
+
   const [loading, setLoading] = useState({
     loading: true,
-    quoted: SawitCoreQuoted(),
+    quoted: "Initializing System...",
   });
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setLoading({
-        loading: false,
-        quoted: loading.quoted,
-      });
-    }, 1000);
-    return () => clearInterval(interval);
+    setLoading((prev) => ({
+      ...prev,
+      quoted: SawitCoreQuoted(),
+    }));
+
+    const handleLoad = () => {
+      setTimeout(() => {
+        console.log("[Loading Event]: Finish!");
+        setLoading((prev) => ({
+          ...prev,
+          loading: false,
+        }));
+      }, 3000);
+    };
+
+    if (document.readyState === "complete") {
+      console.log("[Loading Event]: Ready!");
+      handleLoad();
+    } else {
+      console.log("[Loading Event]: Not ready!");
+      window.addEventListener("load", handleLoad);
+      return () => window.removeEventListener("load", handleLoad);
+    }
   }, []);
 
   return (

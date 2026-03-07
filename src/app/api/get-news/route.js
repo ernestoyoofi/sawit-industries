@@ -34,7 +34,9 @@ export async function GET(request) {
         .flatMap((item) => item.value.data);
       const providerList = new Set();
       for (const item of showingdata) {
-        providerList.add(item.from);
+        if (!!item.from) {
+          providerList.add(item.from);
+        }
       }
       return {
         total: showingdata.length,

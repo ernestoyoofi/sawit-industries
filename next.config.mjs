@@ -26,9 +26,7 @@ const nextConfig = {
   },
   images: {
     minimumCacheTTL: 10,
-    localPatterns: [
-      { pathname: "**" },
-    ],
+    localPatterns: [{ pathname: "**" }],
     remotePatterns: [
       { protocol: "http", hostname: "**", search: "" },
       { protocol: "https", hostname: "**", search: "" },
