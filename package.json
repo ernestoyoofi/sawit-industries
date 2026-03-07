@@ -1,0 +1,40 @@
+{
+  "name": "sawit-industries",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome format --write"
+  },
+  "dependencies": {
+    "@next/env": "^16.1.6",
+    "@svgr/webpack": "^8.1.0",
+    "axios": "^1.13.6",
+    "cheerio": "^1.2.0",
+    "framer-motion": "^12.35.0",
+    "lenis": "^1.3.18",
+    "lucide-react": "^0.577.0",
+    "motion": "^12.35.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "vaul": "^1.1.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0",
+    "@tailwindcss/postcss": "^4",
+    "babel-plugin-react-compiler": "1.0.0",
+    "tailwindcss": "^4"
+  },
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}
