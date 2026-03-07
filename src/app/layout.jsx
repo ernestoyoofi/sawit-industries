@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Tektur } from "next/font/google";
 import LocalFont from "next/font/local";
 import "./globals.css";
 import Root from "@/components/meta/root";
@@ -69,6 +69,10 @@ const harmonyOSSans = LocalFont({
   ],
   variable: "--font-harmonyos", // Custom CSS Variable
 });
+const fonts_tektur = Tektur({
+  variable: "--font-tektur",
+  subsets: ["latin"],
+})
 const fonts_inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -144,7 +148,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${fonts_inter.variable} ${harmonyOSSans.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${fonts_inter.variable} ${fonts_tektur.variable} ${harmonyOSSans.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Root>{children}</Root>
         <script

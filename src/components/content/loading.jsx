@@ -22,12 +22,14 @@ export default function LoadingContent() {
 
   const [loading, setLoading] = useState({
     loading: true,
+    flow: false,
     quoted: "Initializing System...",
   });
 
   useEffect(() => {
     setLoading((prev) => ({
       ...prev,
+      flow: true,
       quoted: SawitCoreQuoted(),
     }));
 
@@ -61,8 +63,8 @@ export default function LoadingContent() {
       }}
     >
       <div
-        className="fixed top-0 left-0 w-full h-dvh z-110 bg-[#fffa00] duration-500 ease-in-out"
-        style={{ width: loading.loading ? "0%" : "100%" }}
+        className="fixed top-0 left-0 w-full h-0 z-110 bg-[#fffa00] duration-500 ease-in-out"
+        style={{ height: loading.flow ? "100dvh" : "30px", width: loading.loading ? "5px" : "100%" }}
       />
       <div className="relative w-full flex justify-center items-center">
         <ContureIcon className="max-md:hidden w-full h-full object-cover block opacity-20" />

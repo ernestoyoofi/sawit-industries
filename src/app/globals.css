@@ -5,6 +5,7 @@
   --color-foreground: var(--foreground);
   --font-harmonyos: var(--font-harmonyos);
   --font-inter: var(--font-inter);
+  --font-tektur: var(--font-tektur);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
@@ -52,4 +53,5 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-harmonyos);
+  padding-left: 32px;
 }
