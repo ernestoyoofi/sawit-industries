@@ -3,14 +3,17 @@
 import Fetching from "./fetcher";
 import * as cheerio from "cheerio";
 
-const urlToFetching = "https://infosawit.com";
+const urlToFetching = "https://www.infosawit.com";
 
 export async function Scrapping_Data_Article({ show = 50 } = {}) {
-  const response = await Fetching(urlToFetching);
+  const response = await Fetching(urlToFetching, {
+    bypass: true,
+  });
 
   console.log("[Debug Trace / infosawit.js]", response);
 
   if (!response.isHTML || response.status > 205) {
+    console.log("Response Issues infosawit.js ...");
     return {
       unknowing: true,
       length: 0,

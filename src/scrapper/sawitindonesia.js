@@ -6,11 +6,14 @@ import * as cheerio from "cheerio";
 const urlToFetching = "https://sawitindonesia.com/rubrik/artikel/";
 
 export async function Scrapping_Data_Article({ show = 50 } = {}) {
-  const response = await Fetching(urlToFetching);
+  const response = await Fetching(urlToFetching, {
+    bypass: true,
+  });
 
   console.log("[Debug Trace / sawitindonesia.js]", response);
 
   if (!response.isHTML || response.status > 205) {
+    console.log("Response Issues sawitindonesia.js ...");
     return {
       unknowing: true,
       length: 0,
@@ -20,10 +23,8 @@ export async function Scrapping_Data_Article({ show = 50 } = {}) {
 
   const $ = cheerio.load(response.data);
   let listArticle = [];
-  $(".block-content article").each((i, el) => {
-    const urlArticle = String(
-      $("h2 > a", el)?.eq(0)?.attr("href") || "",
-    ).trim();
+  $("article").each((i, el) => {
+    const urlArticle = String($("a", el)?.eq(0)?.attr("href") || "").trim();
     listArticle.push({
       image: String(
         $("span[data-bgsrc]", el)?.eq(0)?.attr("data-bgsrc") || "",

@@ -25,6 +25,7 @@ export async function Scrapping_Data_Hutansawit({
   console.log("[Debug Trace / fwi-hutansawit.js]", response);
 
   if (!response.isHTML || response.status > 205) {
+    console.log("Response Issues fwi-hutansawit.js ...");
     return {
       unknowing: true,
       length: 0,
