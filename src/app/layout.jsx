@@ -149,6 +149,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
         className={`${fonts_inter.variable} ${fonts_tektur.variable} ${harmonyOSSans.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+        audio-effect-play="true"
       >
         <Root>{children}</Root>
         <script

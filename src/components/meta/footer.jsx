@@ -18,7 +18,7 @@ const resourceData = [
 
 export default function FooterMeta() {
   return (
-    <footer className="w-full bg-neutral-900 text-white py-10">
+    <footer className="select-none w-full bg-neutral-900 text-white py-10">
       <div className="w-full max-w-[1400px] m-auto flex flex-wrap pb-7">
         <div className="w-full xl:w-[calc(100%-700px)] p-2 px-5">
           <SawitIcon

@@ -4,9 +4,9 @@ import LabelContent from "../content/label";
 
 export default function AboutSawit() {
   return (
-    <section className="w-full">
+    <section className="select-none w-full">
       <div className="w-full min-h-[600px] max-w-[1400px] m-auto py-20 px-5 md:flex flex-row-reverse items-stretch">
-        <div className="w-[390px] flex flex-col justify-between md:pl-4">
+        <div className="w-full md:w-[390px] flex flex-col justify-between md:pl-4">
           <LabelContent title="About Sawit" color="white" />
           <span className="max-md:hidden font-mono text-neutral-300 text-sm uppercase">LOG: BIOLOGICAL_ANALYSIS</span>
         </div>

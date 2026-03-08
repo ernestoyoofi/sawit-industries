@@ -5,6 +5,7 @@ import Indonesia from "@react-map/indonesia";
 import { useEffect, useRef, useState } from "react";
 import BlinkingEffect from "../effect/blinking";
 import axios from "axios";
+import playingEffect from "@/lib/browser/effect";
 
 export default function MapOfSawitDistribution() {
   const [selected, setSelected] = useState(null);
@@ -16,6 +17,7 @@ export default function MapOfSawitDistribution() {
   });
 
   const handleSelect = (regional) => {
+    playingEffect("/assets/audio/clicked.mp3");
     const mapCollectionArea = {
       context_include: ["utara", "selatan", "barat", "timur", "tengah"],
       label: {

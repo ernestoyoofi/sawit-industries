@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 3d assets
+.glb
+*.glb
+.gltf
+*.gltf
+
+# big assets
+/public/assets/bgm-arknights-endfield.mp3
