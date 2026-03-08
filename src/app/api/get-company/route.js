@@ -4,8 +4,6 @@ import { Scrapping_Data_Hutansawit as Location_Company } from "@/scrapper/fwi-hu
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
-  const urlNow = request.url;
-
   const pageView = searchParams.get("page") || "1";
   const locationView = searchParams.get("location");
 
@@ -35,7 +33,7 @@ export async function GET(request) {
     [`location-data-${locationView}-${pageView}`],
     {
       tags: ["location", pageView, locationView],
-      revalidate: 3600,
+      revalidate: 86400, // 24 hours
     },
   );
 

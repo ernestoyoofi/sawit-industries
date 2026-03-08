@@ -55,7 +55,7 @@ export async function GET(request) {
     [`news-show-${show}`],
     {
       tags: ["news-data", `news-show-${show}`],
-      revalidate: 3600,
+      revalidate: 86400, // 24 hours
     },
   );
   const data = await getCacher();

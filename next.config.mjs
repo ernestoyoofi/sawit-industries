@@ -25,6 +25,7 @@ const nextConfig = {
     },
   },
   images: {
+    qualities: [75, 90],
     minimumCacheTTL: 10,
     localPatterns: [{ pathname: "**" }],
     remotePatterns: [

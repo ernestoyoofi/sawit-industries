@@ -106,6 +106,7 @@ export default function MapOfSawitDistribution() {
     <section className="w-full select-none">
       <div className="w-full max-w-[1400px] m-auto px-5 py-10">
         <LabelContent title="Map of Sawit Distribution" />
+        <p className="mt-1 text-neutral-500 text-sm">Interaction section!</p>
         <Indonesia
           className="w-full mt-10"
           size="auto"
@@ -122,7 +123,11 @@ export default function MapOfSawitDistribution() {
           <div className="w-full md:flex">
             <div className="w-[390px] max-md:w-full flex flex-col justify-between pb-2">
               <div className="w-full md:pr-4">
-                <LabelContent title="Select Area!" />
+                <LabelContent title={
+                  <BlinkingEffect>
+                    {"Select Area!"}
+                  </BlinkingEffect>
+                } />
                 <p className="mt-1 text-neutral-500 text-sm">The data comes from <b>petahutan.fwi.or.id</b></p>
               </div>
             </div>
@@ -136,8 +141,8 @@ export default function MapOfSawitDistribution() {
         )}
         {selected && (
           <div className="w-full md:flex">
-            <div className="w-[390px] max-md:w-full flex flex-col justify-between pb-2">
-              <div className="w-full md:pr-4">
+            <div className="w-[390px] max-md:w-full flex flex-col justify-between pb-2 md:pr-4">
+              <div className="w-full">
                 <LabelContent title={
                   <BlinkingEffect updateTrigger={selected.query}>
                     {`Area ${selected.query}`}
@@ -145,7 +150,7 @@ export default function MapOfSawitDistribution() {
                 } />
                 <p className="mt-1 text-neutral-500 text-sm">The data comes from <b>petahutan.fwi.or.id</b></p>
               </div>
-              <span className="max-md:hidden font-mono text-neutral-600 text-sm uppercase">Location: LHNSWT-02 / Sector_Sawit</span>
+              <span className="max-md:hidden font-mono text-neutral-600 text-sm uppercase">Location: LHN-02 / Company_Area</span>
             </div>
             <div className="relative w-full min-h-[490px] max-md:mt-5 flex items-stretch justify-center">
               <div className="flex-1 flex items-start bg-neutral-100 p-4">
@@ -172,10 +177,10 @@ export default function MapOfSawitDistribution() {
                   <div className="w-full h-auto flex flex-wrap">
                     {showCompany.data.list.map((item, index) => (
                       <div key={index} className="w-full md:w-1/2 p-2 px-3.5">
-                        <p className="font-bold w-full flex items-start justify-between">{item.company} <span className="text-xs text-neutral-700 pl-2">{`#${item.id}`}</span></p>
+                        <p className="font-bold w-full flex items-start justify-between">{item.company} <span className="text-xs text-neutral-700 mt-1 pl-2">{`#${item.id}`}</span></p>
                         <p className="text-xs text-neutral-700">{item.group ? `From group: ${item.group}` : "No group"}</p>
                         <div className="w-full mt-2 flex gap-2 justify-start items-center">
-                          <a href={item.read} target="_blank" rel="noopener noreferrer" className="text-center text-xs text-yellow-500 underline">View</a>
+                          <a href={item.read} target="_blank" rel="noopener noreferrer" className="text-center text-xs text-yellow-500 underline">More Intel</a>
                           <a href={`https://www.google.com/search?q=${item.company}%20Perkebunan%20Sawit`} target="_blank" rel="noopener noreferrer" className="text-center text-xs text-yellow-500 underline">Search On Google</a>
                         </div>
                       </div>
@@ -183,12 +188,12 @@ export default function MapOfSawitDistribution() {
                   </div>
                 )}
               </div>
-              <div className="bg-[#fffa00] w-[90px] flex items-start justify-start p-3">
+              <div className="bg-[#fffa00] w-[60px] md:w-[90px] flex items-start justify-start p-3">
                 <p
-                  className="absolute text-2xl font-bold uppercase"
+                  className="absolute text-base md:text-2xl font-bold uppercase"
                   style={{ writingMode: "vertical-rl" }}
                 >Companies with sawit areas</p>
-                <div className="w-[13px] h-full bg-white" />
+                <div className="w-[8px] md:w-[13px] h-full bg-white" />
               </div>
             </div>
           </div>

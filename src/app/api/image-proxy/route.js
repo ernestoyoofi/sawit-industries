@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Fetching from "@/scrapper/fetcher";
 
-export const revalidate = 3600; // 60 minutes
+export const revalidate = 86400; // 24 hours
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);

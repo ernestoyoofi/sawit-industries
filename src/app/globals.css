@@ -55,3 +55,22 @@ body {
   font-family: var(--font-harmonyos);
   padding-left: 32px;
 }
+
+.masked-image-herosection {
+  -webkit-mask-image: url(/assets/masks/prabowo-mask-black.svg);
+  mask-image: url(/assets/masks/prabowo-mask-black.svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: bottom left;
+  mask-position: bottom left;
+  mask-origin: border-box;
+}
+
+@media (min-width: 48rem) {
+  .masked-image-herosection {
+    -webkit-mask-position: bottom right;
+    mask-position: bottom right;
+  }
+}
