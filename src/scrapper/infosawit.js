@@ -42,16 +42,25 @@ export async function Scrapping_Data_Article({ show = 50 } = {}) {
         ).trim(),
       ),
       url: urlArticle,
-      provider: new URL(urlArticle).hostname,
+      provider: (() => {
+        try {
+          return new URL(urlArticle).hostname;
+        } catch {
+          return "";
+        }
+      })(),
       from: "infosawit",
     });
   });
 
   console.log("[Debug Trace / infosawit.js]", listArticle);
 
+  const listFilter = listArticle.filter(
+    (item) => item.title !== "" && item.url !== "",
+  );
   const convertToInt = !isNaN(parseInt(show)) ? parseInt(show) : show;
   return {
-    total: listArticle.length,
-    data: listArticle.slice(0, convertToInt),
+    total: listFilter.length,
+    data: listFilter.slice(0, convertToInt),
   };
 }

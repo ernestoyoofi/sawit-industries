@@ -31,7 +31,10 @@ export async function GET(request) {
   }
   return new NextResponse(Buffer.from(response.data), {
     headers: {
-      "Content-Type": response.headers["content-type"],
+      "Content-Type":
+        response.headers["content-type"] || "application/octet-stream",
+      // Gambar artikel jarang berubah; cache 24 jam di CDN/browser.
+      "Cache-Control": "public, max-age=86400, s-maxage=86400, immutable",
       ...Object.fromEntries(
         Object.entries(response.headers).map(([key, value]) => [
           `x-proxy-${key.toLowerCase()}`,

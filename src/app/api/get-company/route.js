@@ -33,7 +33,7 @@ export async function GET(request) {
     [`location-data-${locationView}-${pageView}`],
     {
       tags: ["location", pageView, locationView],
-      revalidate: 86400, // 24 hours
+      revalidate: 1800, // 30 menit
     },
   );
 

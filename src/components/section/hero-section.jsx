@@ -78,7 +78,7 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-      <section className="select-none relative w-full">
+      <section id="hero" className="select-none relative w-full">
         <div className="w-full flex items-center justify-end overflow-hidden">
           <GlitchEffect className="w-full md:w-[65%] h-dvh pt-[40px] z-0" updateTrigger={titleReveal}>
             <Image

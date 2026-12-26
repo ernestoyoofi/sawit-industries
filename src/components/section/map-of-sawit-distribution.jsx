@@ -105,7 +105,7 @@ export default function MapOfSawitDistribution() {
   }, [selected, idRequest])
 
   return (
-    <section className="w-full select-none">
+    <section id="map" className="w-full select-none">
       <div className="w-full max-w-[1400px] m-auto px-5 py-10">
         <LabelContent title="Map of Sawit Distribution" />
         <p className="mt-1 text-neutral-500 text-sm">Interaction section!</p>

@@ -35,7 +35,13 @@ export async function Scrapping_Data_Article({ show = 50 } = {}) {
         String($("time", el)?.eq(0)?.attr("datetime") || "").trim(),
       ),
       url: urlArticle,
-      provider: new URL(urlArticle).hostname,
+      provider: (() => {
+        try {
+          return new URL(urlArticle).hostname;
+        } catch {
+          return "";
+        }
+      })(),
       from: "sawitindonesia",
     });
   });
